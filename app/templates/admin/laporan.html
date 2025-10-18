@@ -1,0 +1,207 @@
+﻿{% include 'admin/header.html' %}
+
+<style>
+    body {
+        background-color: #eef2ff;
+    }
+
+    .filter-card {
+        position: relative;
+        z-index: 2000;
+        background: linear-gradient(135deg, rgba(111, 66, 193, 0.1), rgba(111, 66, 193, 0.02));
+        border: none;
+        overflow: visible;
+    }
+
+    .filter-card .btn-group {
+        position: relative;
+        z-index: 2100;
+    }
+
+    .btn-gradient {
+        background: linear-gradient(135deg, #6f42c1, #8c4ddc);
+        color: #fff;
+        border: none;
+    }
+
+    .btn-gradient:hover {
+        color: #fff;
+        filter: brightness(0.95);
+    }
+
+    .stat-card {
+        border: none;
+        background-color: #fff;
+        border-radius: 1.5rem;
+        box-shadow: 0 18px 35px rgba(111, 66, 193, 0.12);
+    }
+
+    .stat-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+    }
+
+    .table thead {
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #8a8fa6;
+    }
+
+    .badge-soft {
+        border-radius: 999px;
+        padding: 0.35rem 0.75rem;
+        font-weight: 600;
+    }
+
+    .filter-card .dropdown-menu {
+        z-index: 2050;
+    }
+</style>
+
+<main class="admin-main" style="min-height: 100vh;">
+    <div class="container-fluid py-4 py-lg-5">
+        <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3 mb-4">
+            <div>
+                <h1 class="fw-bold text-primary mb-1">Laporan Pasien</h1>
+                <p class="text-secondary mb-0">Filter data pemeriksaan berdasarkan rentang waktu dan unduh laporan siap kirim dalam format PDF atau Excel.</p>
+            </div>
+            <div class="text-end">
+                <small class="text-secondary d-block">Rentang aktif</small>
+                <span class="fw-semibold" id="rentangText">-</span>
+            </div>
+        </div>
+
+        <div class="card shadow-sm rounded-4 filter-card mb-4">
+            <div class="card-body p-4">
+                <div class="row g-3 align-items-end">
+                    <div class="col-12 col-md-3">
+                        <label class="form-label fw-semibold text-secondary">Jenis Laporan</label>
+                        <select class="form-select form-select-lg rounded-3 border-light" id="pilihRentang">
+                            <option value="harian">Harian</option>
+                            <option value="mingguan" selected>Mingguan</option>
+                            <option value="bulanan">Bulanan</option>
+                            <option value="tahunan">Tahunan</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-3 filter-field" data-filter="harian">
+                        <label class="form-label fw-semibold text-secondary">Tanggal</label>
+                        <input type="date" id="filterHarian" class="form-control form-control-lg rounded-3 border-light">
+                    </div>
+                    <div class="col-12 col-md-3 filter-field" data-filter="mingguan">
+                        <label class="form-label fw-semibold text-secondary">Minggu</label>
+                        <input type="week" id="filterMingguan" class="form-control form-control-lg rounded-3 border-light">
+                    </div>
+                    <div class="col-12 col-md-3 filter-field" data-filter="bulanan">
+                        <label class="form-label fw-semibold text-secondary">Bulan</label>
+                        <input type="month" id="filterBulanan" class="form-control form-control-lg rounded-3 border-light">
+                    </div>
+                    <div class="col-12 col-md-3 filter-field" data-filter="tahunan">
+                        <label class="form-label fw-semibold text-secondary">Tahun</label>
+                        <input type="number" id="filterTahunan" class="form-control form-control-lg rounded-3 border-light" placeholder="2025">
+                    </div>
+                    <div class="col-12 col-md-3 d-flex gap-2">
+                        <button class="btn btn-primary btn-lg rounded-3 flex-grow-1" id="btnTerapkan">Terapkan</button>
+                        <div class="btn-group">
+                            <button class="btn btn-gradient btn-lg rounded-3 dropdown-toggle" id="btnCetakToggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                <i class="bi bi-printer"></i> Cetak
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                                <li><a class="dropdown-item" href="#" id="btnCetakPdf"><i class="bi bi-filetype-pdf me-2"></i>Cetak PDF</a></li>
+                                <li><a class="dropdown-item" href="#" id="btnCetakExcel"><i class="bi bi-file-earmark-spreadsheet me-2"></i>Cetak Excel</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3 g-lg-4 mb-4">
+            <div class="col-12 col-md-4">
+                <div class="card stat-card p-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="stat-icon bg-primary-subtle text-primary"><i class="bi bi-people-fill"></i></span>
+                        <div>
+                            <small class="text-secondary text-uppercase">Total Pemeriksaan</small>
+                            <h3 class="fw-bold mb-0" id="jumlah-total">0</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="card stat-card p-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="stat-icon bg-danger-subtle text-danger"><i class="bi bi-droplet-half"></i></span>
+                        <div>
+                            <small class="text-secondary text-uppercase">Kasus Anemia</small>
+                            <h3 class="fw-bold mb-0" id="jumlah-anemia">0</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="card stat-card p-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="stat-icon bg-success-subtle text-success"><i class="bi bi-heart-pulse"></i></span>
+                        <div>
+                            <small class="text-secondary text-uppercase">Non Anemia</small>
+                            <h3 class="fw-bold mb-0" id="jumlah-non">0</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-xl-6">
+                <div class="card shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h5 class="fw-semibold text-primary mb-1">Distribusi Pemeriksaan</h5>
+                                <p class="text-secondary small mb-0">Visualisasi jumlah pemeriksaan dan kasus anemia per hari.</p>
+                            </div>
+                        </div>
+                        <div style="height: 260px;">
+                            <canvas id="laporan-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-xl-6">
+                <div class="card shadow-sm rounded-4 h-100">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Pasien</th>
+                                        <th>Hb</th>
+                                        <th>Hasil</th>
+                                        <th>Tanggal</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="laporanTabel">
+                                    <tr>
+                                        <td colspan="5" class="text-center py-5 text-muted">Belum ada data pada rentang ini</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='custom_js/laporan.js') }}"></script>
+
+{% include 'admin/footer.html' %}

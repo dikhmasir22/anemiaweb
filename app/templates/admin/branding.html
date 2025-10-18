@@ -1,0 +1,221 @@
+{% include 'admin/header.html' %}
+
+<style>
+    body {
+        background-color: #eef2ff;
+    }
+
+    .icon-circle {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(111, 66, 193, 0.12);
+        color: #6f42c1;
+        font-size: 1.3rem;
+    }
+
+    .section-label {
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #8a8fa6;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+    }
+
+    .floating-save {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 1050;
+    }
+
+    .admin-main .form-control,
+    .admin-main .form-select,
+    .admin-main textarea.form-control {
+        border: 1px solid #c5b7f6;
+        background-color: #ffffff;
+    }
+
+    .admin-main .form-control:focus,
+    .admin-main .form-select:focus,
+    .admin-main textarea.form-control:focus {
+        border-color: #6f42c1;
+        box-shadow: 0 0 0 0.15rem rgba(111, 66, 193, 0.18);
+    }
+</style>
+
+<main class="admin-main" style="min-height: 100vh;">
+    <div class="container-fluid py-4 py-lg-5">
+        <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3 mb-4">
+            <div>
+                <h1 class="fw-bold text-primary mb-1">Branding & Footer</h1>
+                <p class="text-secondary mb-0">Kelola logo header dan konten footer publik agar tetap konsisten dengan identitas ANEMIA-Care.</p>
+            </div>
+            <div class="bg-white shadow-sm rounded-4 px-4 py-3 d-flex align-items-center gap-3">
+                <span class="icon-circle bg-primary-subtle text-primary"><i class="bi bi-brush"></i></span>
+                <div>
+                    <small class="text-secondary">Terakhir diperbarui</small>
+                    <h6 class="fw-semibold mb-0" id="branding-updated">-</h6>
+                </div>
+            </div>
+        </div>
+
+        <form id="formBranding" class="d-flex flex-column gap-4">
+            <section class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 p-lg-5">
+                    <p class="section-label">Identitas Logo</p>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Mode Logo</label>
+                            <div class="d-flex gap-3">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="logo_mode" id="logo_mode_text" value="text">
+                                    <label class="form-check-label fw-semibold" for="logo_mode_text">Teks</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="logo_mode" id="logo_mode_image" value="image">
+                                    <label class="form-check-label fw-semibold" for="logo_mode_image">Gambar</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6" data-logo-mode="text">
+                            <label class="form-label fw-semibold">Teks Utama</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="logo_text_primary" placeholder="ANEMIA-">
+                            <small class="text-secondary">Teks pertama logo (mis. ANEMIA-).</small>
+                        </div>
+                        <div class="col-md-6" data-logo-mode="text">
+                            <label class="form-label fw-semibold">Teks Sekunder</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="logo_text_secondary" placeholder="Care">
+                            <small class="text-secondary">Teks kedua logo (mis. Care).</small>
+                        </div>
+                        <div class="col-lg-8" data-logo-mode="image">
+                            <label class="form-label fw-semibold">URL Gambar Logo</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="logo_image_url" placeholder="assets_public/img/logo.png">
+                            <small class="text-secondary">Gunakan URL absolut atau relatif ke folder static.</small>
+                        </div>
+                        <div class="col-lg-4" data-logo-mode="image">
+                            <label class="form-label fw-semibold">Alt Text Logo</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="logo_image_alt" placeholder="ANEMIA-Care Logo">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 p-lg-5">
+                    <p class="section-label">Informasi Utama Footer</p>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Judul Brand Footer</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="footer_title">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Deskripsi Singkat</label>
+                            <textarea class="form-control form-control-lg rounded-3 border-primary" id="footer_description" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 p-lg-5">
+                    <p class="section-label">Sosial Media</p>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Facebook</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="footer_social_facebook" placeholder="https://facebook.com/...">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Instagram</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="footer_social_instagram" placeholder="https://instagram.com/...">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">YouTube</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="footer_social_youtube" placeholder="https://youtube.com/...">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 p-lg-5">
+                    <p class="section-label">Kontak</p>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Alamat</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="footer_contact_address">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Email</label>
+                            <input type="email" class="form-control form-control-lg rounded-3 border-primary" id="footer_contact_email">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Telepon</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="footer_contact_phone">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 p-lg-5">
+                    <p class="section-label">Dukungan</p>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Judul</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="footer_support_title">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Deskripsi</label>
+                            <textarea class="form-control form-control-lg rounded-3 border-primary" id="footer_support_description" rows="3"></textarea>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Teks Tombol</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="footer_support_button_text">
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label fw-semibold">Link Tombol</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="footer_support_button_url" placeholder="https://atau/route">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 p-lg-5">
+                    <p class="section-label">Metadata</p>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Copyright</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="footer_copyright">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="d-flex justify-content-end gap-2">
+                <button type="reset" class="btn btn-light rounded-pill px-4" id="btnResetBranding">Batal</button>
+                <button type="submit" class="btn btn-primary rounded-pill px-4">
+                    <i class="bi bi-save me-2"></i>Simpan Pengaturan
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<div class="floating-save">
+    <button type="submit" form="formBranding" class="btn btn-primary btn-lg rounded-pill px-4">
+        <i class="bi bi-save me-2"></i>Simpan Perubahan
+    </button>
+    <button type="button" class="btn btn-outline-secondary btn-lg rounded-pill px-4 ms-2" id="btnScrollTop">
+        <i class="bi bi-arrow-up-short me-1"></i>Ke Atas
+    </button>
+</div>
+
+<script src="{{ url_for('static', filename='custom_js/branding.js') }}"></script>
+
+{% include 'admin/footer.html' %}

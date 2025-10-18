@@ -1,0 +1,223 @@
+﻿{% include 'admin/header.html' %}
+
+<style>
+    body {
+        background-color: #eef2ff;
+    }
+
+    .section-heading {
+        font-size: 0.85rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #8a8fa6;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+    }
+
+    .icon-circle {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+    }
+
+    .btn-fab {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background-color: #6f42c1;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        box-shadow: 0 12px 25px rgba(111, 66, 193, 0.25);
+        z-index: 1050;
+    }
+
+    .btn-fab:hover {
+        color: #fff;
+        background-color: #5a35a3;
+    }
+
+    .result-card {
+        border: 1px solid rgba(111, 66, 193, 0.16);
+        background-color: rgba(111, 66, 193, 0.04);
+    }
+
+    @media (max-width: 575.98px) {
+        .btn-fab {
+            bottom: 16px;
+            right: 16px;
+            width: 52px;
+            height: 52px;
+        }
+    }
+</style>
+
+<main class="admin-main" style="min-height: 100vh;">
+    <div class="container-fluid py-4 py-lg-5">
+        <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3 mb-4">
+            <div>
+                <h1 class="fw-bold text-primary mb-1">Manajemen Pasien</h1>
+                <p class="text-secondary mb-0">Kelola data ibu hamil, catat pemeriksaan hemoglobin, dan lihat hasil analisis otomatis.</p>
+            </div>
+            <div class="d-flex align-items-center gap-2 bg-white rounded-4 shadow-sm px-3 py-2">
+                <span class="icon-circle bg-primary-subtle text-primary"><i class="bi bi-person-heart"></i></span>
+                <div class="d-flex flex-column">
+                    <small class="text-secondary">Data terbaru</small>
+                    <span class="fw-semibold" id="info-total-pasien">0 pasien</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-0">
+                <div class="p-4 border-bottom d-flex flex-column flex-lg-row gap-3 align-items-lg-center justify-content-between">
+                    <div>
+                        <h5 class="fw-semibold mb-1 text-primary">Daftar Pemeriksaan</h5>
+                        <p class="text-secondary small mb-0">Data tersimpan secara otomatis dengan waktu dan petugas pencatat.</p>
+                    </div>
+                    <div class="input-group input-group-lg rounded-3 shadow-sm" style="max-width: 320px;">
+                        <span class="input-group-text bg-light border-0"><i class="bi bi-search text-secondary"></i></span>
+                        <input type="search" class="form-control border-0" placeholder="Cari pasien..." id="pencarianPasien">
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead class="table-light text-secondary small text-uppercase">
+                            <tr>
+                                <th>Pasien</th>
+                                <th>Kadar Hb</th>
+                                <th>Hasil</th>
+                                <th>Dibuat</th>
+                                <th class="text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelPasien" class="bg-white">
+                            <tr>
+                                <td colspan="5" class="text-center py-5 text-muted">Belum ada data pasien</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<button type="button" class="btn btn-fab" data-bs-toggle="modal" data-bs-target="#modalPasien" id="btnTambahPasien">
+    <i class="bi bi-plus-lg"></i>
+</button>
+
+<!-- Modal Pasien -->
+<div class="modal fade" id="modalPasien" tabindex="-1" aria-labelledby="modalPasienLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header border-0" style="background: linear-gradient(135deg, #6f42c1, #8c4ddc); color: #fff;">
+                <div>
+                    <h5 class="modal-title fw-semibold" id="modalPasienLabel">Tambah Pasien</h5>
+                    <p class="mb-0 small">Isi data pemeriksaan terbaru secara lengkap dan akurat.</p>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4 p-lg-5">
+                <form id="formPasien" class="d-flex flex-column gap-4">
+                    <input type="hidden" id="pasienId">
+
+                    <section>
+                        <p class="section-heading">Informasi Pasien</p>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Nama Pasien</label>
+                                <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="nama_pasien" placeholder="Misal: Siti Aminah" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">NIK </label><small><strong>(Opsional)</strong></small>
+                                <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="nik" placeholder="16 digit NIK">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Umur</label>
+                                <input type="number" min="0" class="form-control form-control-lg rounded-3 border-primary" id="umur" placeholder="Tahun" required>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label fw-semibold">Nama Suami </label><small><strong>(Opsional)</strong></small>
+                                <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="nama_suami" placeholder="Nama suami pasien">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Alamat </label><small><strong>(Opsional)</strong></small>
+                                <textarea class="form-control form-control-lg rounded-3 border-primary" id="alamat" rows="2" placeholder="Alamat lengkap"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Keluhan </label><small><strong>(Opsional)</strong></small>
+                                <textarea class="form-control form-control-lg rounded-3 border-primary" id="keluhan" rows="2" placeholder="Keluhan utama pasien (opsional)"></textarea>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section>
+                        <p class="section-heading">Data Pemeriksaan</p>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Kadar Hb (g/dL)</label>
+                                <input type="number" step="0.1" min="0" class="form-control form-control-lg rounded-3 border-primary" id="hb" placeholder="Contoh: 10.5" value="0" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Gravida</label>
+                                <input type="number" min="0" class="form-control form-control-lg rounded-3 border-primary" id="gravida" placeholder="Jumlah kehamilan" value="0" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Partus</label>
+                                <input type="number" min="0" class="form-control form-control-lg rounded-3 border-primary" id="partus" placeholder="Jumlah persalinan" value="0">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Abortus</label>
+                                <input type="number" min="0" class="form-control form-control-lg rounded-3 border-primary" id="abortus" placeholder="Jumlah keguguran" value="0">
+                            </div>
+                        </div>
+                    </section>
+
+                    <section>
+                        <p class="section-heading">Hasil Otomatis</p>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="rounded-4 p-3 result-card h-100">
+                                    <p class="text-secondary small mb-1">Risiko Kehamilan</p>
+                                    <h5 class="fw-semibold mb-0" id="hasil_risiko">-</h5>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="rounded-4 p-3 result-card h-100">
+                                    <p class="text-secondary small mb-1">Status Anemia</p>
+                                    <h5 class="fw-semibold mb-0" id="hasil_anemia">-</h5>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="rounded-4 p-3 result-card h-100">
+                                    <p class="text-secondary small mb-1">Kategori Gravida</p>
+                                    <h5 class="fw-semibold mb-0" id="hasil_gravida">-</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </form>
+            </div>
+            <div class="modal-footer border-0 bg-light px-4 py-3">
+                <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+                <button type="submit" form="formPasien" class="btn btn-primary rounded-pill px-4" id="btnSimpanPasien">
+                    Simpan Data
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='custom_js/pasien.js') }}"></script>
+
+{% include 'admin/footer.html' %}

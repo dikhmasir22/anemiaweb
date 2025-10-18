@@ -1,0 +1,155 @@
+﻿{% include 'admin/header.html' %}
+
+<style>
+    body {
+        background-color: #eef2ff;
+    }
+
+    .icon-circle {\n        width: 48px;\n        height: 48px;\n        border-radius: 50%;\n        display: inline-flex;\n        align-items: center;\n        justify-content: center;\n        background-color: rgba(111, 66, 193, 0.12);\n        color: #6f42c1;\n        font-size: 1.25rem;\n    }\n\n    .section-label {
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #8a8fa6;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+    }
+
+    .avatar-circle {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #6f42c1, #a46bff);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 1.6rem;
+        font-weight: 600;
+    }
+</style>
+
+<main class="admin-main" style="min-height: 100vh;">
+    <div class="container-fluid py-4 py-lg-5">
+        <div class="row g-4">
+            <div class="col-12 col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4">
+                        <div class="text-center mb-3">
+                            <div class="avatar-circle mb-3" id="profile-avatar">P</div>
+                            <h4 class="fw-bold mb-1" id="profile-name">-</h4>
+                            <p class="text-secondary mb-1" id="profile-email">-</p>
+                            <span class="badge bg-primary-subtle text-primary" id="profile-level">-</span>
+                        </div>
+                        <div class="d-flex flex-column gap-2 border-top pt-3 mt-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="icon-circle bg-primary-subtle text-primary"><i class="bi bi-house-heart"></i></span>
+                                <div>
+                                    <p class="fw-semibold mb-0">Instansi</p>
+                                    <small class="text-secondary" id="summary-instansi">-</small>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="icon-circle bg-success-subtle text-success"><i class="bi bi-telephone"></i></span>
+                                <div>
+                                    <p class="fw-semibold mb-0">Kontak</p>
+                                    <small class="text-secondary" id="summary-kontak">-</small>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="icon-circle bg-info-subtle text-info"><i class="bi bi-clock-history"></i></span>
+                                <div>
+                                    <p class="fw-semibold mb-0">Diperbarui</p>
+                                    <small class="text-secondary" id="summary-updated">-</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-8">
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-body p-4 p-lg-5">
+                        <form id="formProfile" class="d-flex flex-column gap-4">
+                            <section>
+                                <p class="section-label">Informasi Perawat</p>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Nama Lengkap</label>
+                                        <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="nama">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">No. Handphone</label>
+                                        <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="no_hp" placeholder="contoh: 0812xxxxxxx">
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section>
+                                <p class="section-label">Informasi Instansi</p>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Nama Instansi</label>
+                                        <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="instansi_nama" placeholder="Puskesmas / Klinik">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Kontak Instansi</label>
+                                        <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="instansi_kontak" placeholder="Telepon / Email">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Alamat Instansi</label>
+                                        <textarea class="form-control form-control-lg rounded-3 border-primary" id="instansi_alamat" rows="3" placeholder="Alamat lengkap"></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Catatan Tambahan</label>
+                                        <textarea class="form-control form-control-lg rounded-3 border-primary" id="instansi_catatan" rows="3" placeholder="Jam layanan, fasilitas, dsb"></textarea>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <div class="d-flex justify-content-end gap-2">
+                                <button type="reset" class="btn btn-light rounded-pill px-4" id="btnResetProfile">Batal</button>
+                                <button type="submit" class="btn btn-primary rounded-pill px-4">
+                                    <i class="bi bi-save me-2"></i>Simpan Profil
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="card border-0 shadow-sm rounded-4 mt-4">
+                    <div class="card-body p-4 p-lg-5">
+                        <form id="formPassword" class="d-flex flex-column gap-4">
+                            <section>
+                                <p class="section-label">Ubah Password</p>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Password Lama</label>
+                                        <input type="password" class="form-control form-control-lg rounded-3 border-primary" id="password_lama" autocomplete="current-password">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Password Baru</label>
+                                        <input type="password" class="form-control form-control-lg rounded-3 border-primary" id="password_baru" autocomplete="new-password">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Konfirmasi Password Baru</label>
+                                        <input type="password" class="form-control form-control-lg rounded-3 border-primary" id="password_konfirmasi" autocomplete="new-password">
+                                    </div>
+                                </div>
+                            </section>
+                            <div class="d-flex justify-content-end gap-2">
+                                <button type="reset" class="btn btn-light rounded-pill px-4" id="btnResetPassword">Batal</button>
+                                <button type="submit" class="btn btn-warning rounded-pill px-4 text-white">
+                                    <i class="bi bi-shield-lock me-2"></i>Ubah Password
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="{{ url_for('static', filename='custom_js/profile.js') }}"></script>
+
+{% include 'admin/footer.html' %}

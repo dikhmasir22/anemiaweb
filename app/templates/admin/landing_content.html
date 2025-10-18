@@ -1,0 +1,265 @@
+{% include 'admin/header.html' %}
+
+<style>
+    body {
+        background-color: #eef2ff;
+    }
+
+    .icon-circle {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(111, 66, 193, 0.12);
+        color: #6f42c1;
+        font-size: 1.3rem;
+    }
+
+    .section-label {
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #8a8fa6;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+    }
+
+    .floating-save {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 1050;
+    }
+
+    .image-preview {
+        width: 240px;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 1rem;
+        background-color: #f3eefc;
+    }
+
+    .admin-main .form-control,
+    .admin-main .form-select,
+    .admin-main textarea.form-control {
+        border: 1px solid #c5b7f6;
+        background-color: #ffffff;
+    }
+
+    .admin-main .form-control:focus,
+    .admin-main .form-select:focus,
+    .admin-main textarea.form-control:focus {
+        border-color: #6f42c1;
+        box-shadow: 0 0 0 0.15rem rgba(111, 66, 193, 0.18);
+    }
+</style>
+
+<main class="admin-main" style="min-height: 100vh;">
+    <div class="container-fluid py-4 py-lg-5">
+        <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3 mb-4">
+            <div>
+                <h1 class="fw-bold text-primary mb-1">Konten Landing Page</h1>
+                <p class="text-secondary mb-0">Kelola konten beranda publik ANEMIA-Care agar tetap relevan, informatif, dan menarik.</p>
+            </div>
+            <div class="bg-white shadow-sm rounded-4 px-4 py-3 d-flex align-items-center gap-3">
+                <span class="icon-circle bg-primary-subtle text-primary"><i class="bi bi-globe2"></i></span>
+                <div>
+                    <small class="text-secondary">Terakhir diperbarui</small>
+                    <h6 class="fw-semibold mb-0" id="landing-updated">-</h6>
+                </div>
+            </div>
+        </div>
+
+        <form id="formLanding" class="d-flex flex-column gap-4">
+            <section class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 p-lg-5">
+                    <p class="section-label">Hero Section</p>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Gambar Hero</label>
+                            <div class="d-flex flex-column flex-md-row gap-3 align-items-start">
+                                <img src="{{ url_for('static', filename='assets_public/img/health/staff-8.webp') }}" alt="Preview Gambar Hero" class="image-preview shadow-sm" id="preview-hero_image" data-placeholder="{{ url_for('static', filename='assets_public/img/health/staff-8.webp') }}">
+                                <div class="w-100">
+                                    <input type="url" class="form-control form-control-lg rounded-3 border-primary" id="hero_image" placeholder="https://contoh.com/gambar-hero.webp">
+                                    <small class="text-secondary d-block mt-2">Masukkan tautan gambar hero (JPG, PNG, WEBP). Bisa menggunakan URL eksternal atau jalur relatif seperti <code>assets_public/img/...</code>.</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Badge</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="hero_badge">
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label fw-semibold">Judul Utama</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="hero_title">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Deskripsi</label>
+                            <textarea class="form-control form-control-lg rounded-3 border-primary" id="hero_description" rows="3"></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Teks Tombol Utama</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="hero_primary_text">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Link Tombol Utama</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="hero_primary_link">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Teks Tombol Sekunder</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="hero_secondary_text">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Link Tombol Sekunder</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="hero_secondary_link">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Highlight Judul</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="hero_highlight_title">
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label fw-semibold">Highlight Deskripsi</label>
+                            <textarea class="form-control form-control-lg rounded-3 border-primary" id="hero_highlight_description" rows="2"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 p-lg-5">
+                    <p class="section-label">Tentang ANEMIA-Care</p>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Gambar Section Tentang</label>
+                            <div class="d-flex flex-column flex-md-row gap-3 align-items-start">
+                                <img src="{{ url_for('static', filename='assets_public/img/health/staff-6.webp') }}" alt="Preview Gambar Section Tentang" class="image-preview shadow-sm" id="preview-about_image" data-placeholder="{{ url_for('static', filename='assets_public/img/health/staff-6.webp') }}">
+                                <div class="w-100">
+                                    <input type="url" class="form-control form-control-lg rounded-3 border-primary" id="about_image" placeholder="https://contoh.com/gambar-tentang.webp">
+                                    <small class="text-secondary d-block mt-2">Masukkan tautan gambar section tentang. URL eksternal maupun jalur relatif ke folder <code>static</code> dapat digunakan.</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Badge</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="about_badge">
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label fw-semibold">Judul</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="about_title">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Deskripsi</label>
+                            <textarea class="form-control form-control-lg rounded-3 border-primary" id="about_description" rows="4"></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Fitur 1 - Judul</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="about_feature_1_title">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Fitur 2 - Judul</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="about_feature_2_title">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Fitur 1 - Deskripsi</label>
+                            <textarea class="form-control form-control-lg rounded-3 border-primary" id="about_feature_1_description" rows="3"></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Fitur 2 - Deskripsi</label>
+                            <textarea class="form-control form-control-lg rounded-3 border-primary" id="about_feature_2_description" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 p-lg-5">
+                    <p class="section-label">Highlight Nilai Utama</p>
+                    <div class="row g-3" id="statItemsContainer">
+                        {% for i in range(4) %}
+                        <div class="col-md-6">
+                            <div class="p-3 rounded-4 bg-white border border-primary">
+                                <label class="form-label fw-semibold">Judul Highlight {{ i + 1 }}</label>
+                                <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="stat_{{ i }}_title">
+                                <label class="form-label fw-semibold mt-3">Deskripsi Highlight {{ i + 1 }}</label>
+                                <textarea class="form-control form-control-lg rounded-3 border-primary" id="stat_{{ i }}_description" rows="2"></textarea>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+
+            <section class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 p-lg-5">
+                    <p class="section-label">Section Artikel</p>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Badge</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="articles_badge">
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label fw-semibold">Judul</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="articles_title">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Sub Judul</label>
+                            <textarea class="form-control form-control-lg rounded-3 border-primary" id="articles_subtitle" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 p-lg-5">
+                    <p class="section-label">Kontak & Dukungan</p>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Badge</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="contact_badge">
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label fw-semibold">Judul</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="contact_title">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Deskripsi</label>
+                            <textarea class="form-control form-control-lg rounded-3 border-primary" id="contact_description" rows="3"></textarea>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Telepon</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="contact_phone">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Email</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="contact_email">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Alamat</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="contact_address">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Judul CTA</label>
+                            <input type="text" class="form-control form-control-lg rounded-3 border-primary" id="cta_title">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Deskripsi CTA</label>
+                            <textarea class="form-control form-control-lg rounded-3 border-primary" id="cta_description" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </form>
+    </div>
+</main>
+
+<div class="floating-save">
+    <button type="submit" form="formLanding" class="btn btn-primary btn-lg rounded-pill px-4">
+        <i class="bi bi-save me-2"></i>Simpan Perubahan
+    </button>
+</div>
+
+<script src="{{ url_for('static', filename='custom_js/landing.js') }}"></script>
+
+{% include 'admin/footer.html' %}

@@ -1,0 +1,82 @@
+{% include 'admin/header.html' %}
+
+<main class="admin-main">
+    <div class="container-fluid p-4 p-lg-5">
+
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+            <div>
+                <h1 class="h3 mb-1">Pesan Masuk</h1>
+                <p class="text-muted mb-0">Pantau pesan yang dikirim dari formulir kontak landing page.</p>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-secondary" id="refreshPesan">
+                    <i class="bi bi-arrow-repeat me-2"></i>Muat Ulang
+                </button>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0">Daftar Pesan Kontak</h5>
+                    <span class="badge rounded-pill text-bg-secondary" id="totalPesan">0 Pesan</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle" id="tabelPesan">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 4%;">#</th>
+                                <th style="width: 28%;">Pengirim</th>
+                                <th style="width: 18%;">Waktu</th>
+                                <th>Pesan</th>
+                                <th style="width: 18%;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataPesan">
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">
+                                    Memuat data pesan...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<div class="modal fade" id="modalDetailPesan" tabindex="-1" aria-labelledby="modalDetailPesanLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalDetailPesanLabel">Detail Pesan</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center mb-3">
+                    <div>
+                        <h5 class="mb-0" id="detailNama">-</h5>
+                        <small class="text-muted" id="detailEmail">-</small>
+                    </div>
+                    <span class="badge rounded-pill text-bg-danger" id="detailStatus">Baru</span>
+                </div>
+                <p class="text-muted small mb-3" id="detailWaktu">-</p>
+                <div class="bg-light rounded-3 p-3">
+                    <p class="mb-0" id="detailPesan">-</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Tutup</button>
+                <button type="button" class="btn btn-primary" id="btnMarkReadModal">
+                    <i class="bi bi-envelope-open me-2"></i>Tandai Dibaca
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='custom_js/pesan.js') }}"></script>
+
+{% include 'admin/footer.html' %}

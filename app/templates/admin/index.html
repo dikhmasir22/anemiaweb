@@ -1,0 +1,183 @@
+{% include 'admin/header.html' %}
+
+<style>
+    .icon-circle {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+    }
+
+    @media (max-width: 576px) {
+        .display-6 {
+            font-size: 2rem;
+        }
+    }
+</style>
+
+<main class="admin-main" style="min-height: 100vh;">
+    <div class="container-fluid py-4 py-lg-5">
+        {% set stats = dashboard_data.stats %}
+        {% set trend = dashboard_data.trend %}
+        {% set user = dashboard_data.user %}
+
+        <div class="mb-4">
+            <span class="badge rounded-pill text-bg-light fw-semibold mb-2 text-secondary">Halo, {{ user.nama or 'Pengguna' }}</span>
+            <h1 class="fw-bold text-primary mb-1">Dashboard ANEMIA-Care</h1>
+            <p class="text-secondary mb-0">Pantau perkembangan kasus anemia ibu hamil secara real-time dalam satu tampilan modern.</p>
+        </div>
+
+        {% if user.level == 'perawat' %}
+        <div class="alert alert-info border-0 shadow-sm rounded-4 p-4 mb-4 bg-white d-flex align-items-start">
+            <div class="me-3">
+                <i class="bi bi-clipboard2-pulse text-info" style="font-size: 2.25rem;"></i>
+            </div>
+            <div>
+                <h5 class="fw-semibold text-info mb-1">Mode Perawat Aktif</h5>
+                <p class="mb-0 text-secondary">Kelola data pasien yang Anda tangani, catat pemeriksaan terbaru, dan pantau hasil anemia secara berkala.</p>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if user.level == 'superadmin' %}
+        <div class="alert alert-warning border-0 shadow-sm rounded-4 p-4 mb-4 bg-white d-flex align-items-start">
+            <div class="me-3">
+                <i class="bi bi-shield-lock text-warning" style="font-size: 2.25rem;"></i>
+            </div>
+            <div>
+                <h5 class="fw-semibold text-warning mb-1">Mode Superadmin</h5>
+                <p class="mb-0 text-secondary">Amati keseluruhan aktivitas perawat, perkembangan kasus anemia, dan artikel edukasi yang ditayangkan.</p>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="row g-3 g-lg-4 row-cols-1 row-cols-sm-2 row-cols-xl-4 mb-4">
+            <div class="col">
+                <div class="card border-0 shadow-sm rounded-4 h-100 bg-white position-relative overflow-hidden">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <p class="text-uppercase small text-secondary mb-1">Total Pasien</p>
+                                <h2 class="display-6 fw-bold text-primary mb-0" id="stat-total-pasien">{{ stats.total_pasien }}</h2>
+                            </div>
+                            <span class="icon-circle bg-primary-subtle text-primary">
+                                <i class="bi bi-people-fill"></i>
+                            </span>
+                        </div>
+                        <p class="text-muted small mb-0">Akumulasi seluruh pasien yang tercatat dalam sistem.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card border-0 shadow-sm rounded-4 h-100 bg-white position-relative overflow-hidden">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <p class="text-uppercase small text-secondary mb-1">Total Anemia</p>
+                                <h2 class="display-6 fw-bold text-danger mb-0" id="stat-total-anemia">{{ stats.total_anemia }}</h2>
+                            </div>
+                            <span class="icon-circle bg-danger-subtle text-danger">
+                                <i class="bi bi-droplet-half"></i>
+                            </span>
+                        </div>
+                        <p class="text-muted small mb-0">Pasien dengan kadar Hb di bawah standar.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card border-0 shadow-sm rounded-4 h-100 bg-white position-relative overflow-hidden">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <p class="text-uppercase small text-secondary mb-1">Total Non Anemia</p>
+                                <h2 class="display-6 fw-bold text-success mb-0" id="stat-total-non-anemia">{{ stats.total_non_anemia }}</h2>
+                            </div>
+                            <span class="icon-circle bg-success-subtle text-success">
+                                <i class="bi bi-heart-pulse"></i>
+                            </span>
+                        </div>
+                        <p class="text-muted small mb-0">Pasien dengan hasil pemeriksaan normal.</p>
+                    </div>
+                </div>
+            </div>
+            {% if stats.total_perawat is not none %}
+            <div class="col">
+                <div class="card border-0 shadow-sm rounded-4 h-100 bg-white position-relative overflow-hidden">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <p class="text-uppercase small text-secondary mb-1">Total Perawat</p>
+                                <h2 class="display-6 fw-bold mb-0" id="stat-total-perawat" style="color: #6f42c1;">{{ stats.total_perawat }}</h2>
+                            </div>
+                            <span class="icon-circle" style="background-color: rgba(111, 66, 193, 0.12); color: #6f42c1;">
+                                <i class="bi bi-person-badge"></i>
+                            </span>
+                        </div>
+                        <p class="text-muted small mb-0">Jumlah akun tenaga kesehatan aktif di ANEMIA-Care.</p>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-xl-8">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h4 class="fw-semibold text-primary mb-1">Tren Kasus Anemia Mingguan</h4>
+                                <p class="text-secondary small mb-0">Jumlah pemeriksaan dan kasus anemia dalam 6 minggu terakhir.</p>
+                            </div>
+                            <div class="badge rounded-pill text-bg-light text-secondary fw-semibold" id="trend-range-label">6 Minggu</div>
+                        </div>
+                        <div style="height: 260px;">
+                            <canvas id="chart-tren-anemia"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-xl-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4 d-flex flex-column gap-4">
+                        <div>
+                            <h4 class="fw-semibold text-primary mb-1">Rekomendasi Cepat</h4>
+                            <p class="text-secondary small mb-0">Gunakan menu berikut untuk mempercepat alur kerja harian Anda.</p>
+                        </div>
+                        <div class="list-group list-group-flush">
+                            <a href="{{ url_for('pasien.halaman_pasien') }}" class="list-group-item list-group-item-action d-flex align-items-center px-3 py-3 rounded-3 shadow-sm mb-3 border-0">
+                                <span class="icon-circle me-3 bg-primary-subtle text-primary"><i class="bi bi-journal-medical"></i></span>
+                                <div>
+                                    <p class="fw-semibold mb-0">Tambah Pemeriksaan Pasien</p>
+                                    <small class="text-muted">Catat pemeriksaan Hb terbaru dan pantau hasil otomatis.</small>
+                                </div>
+                                <i class="bi bi-chevron-right ms-auto text-secondary"></i>
+                            </a>
+                            <a href="{{ url_for('laporan.halaman_laporan') }}" class="list-group-item list-group-item-action d-flex align-items-center px-3 py-3 rounded-3 shadow-sm border-0">
+                                <span class="icon-circle me-3" style="background-color: rgba(255, 193, 7, 0.12); color: #d48806;"><i class="bi bi-file-earmark-bar-graph"></i></span>
+                                <div>
+                                    <p class="fw-semibold mb-0">Lihat Laporan Pemeriksaan</p>
+                                    <small class="text-muted">Filter laporan harian, mingguan, atau cetak PDF.</small>
+                                </div>
+                                <i class="bi bi-chevron-right ms-auto text-secondary"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    window.__DASHBOARD_DATA__ = {{ dashboard_data | tojson }};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='custom_js/dashboard.js') }}"></script>
+
+{% include 'admin/footer.html' %}
+
+

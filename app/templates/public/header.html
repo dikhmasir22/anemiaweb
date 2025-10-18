@@ -1,0 +1,269 @@
+﻿<!DOCTYPE html>
+<html lang="id" data-app-prefix="{{ APP_PREFIX }}">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>ANEMIA-Care - Anemia Electronic Monitoring and Information Application – Care System</title>
+    <meta name="description"
+        content="ANEMIA-Care membantu tenaga kesehatan memantau kondisi anemia ibu hamil secara digital dengan pendekatan penuh kepedulian.">
+    <meta name="keywords" content="anemia ibu hamil, sistem informasi, anemia-care, pemantauan hb, bidan, perawat">
+
+    <link href="{{ url_for('static', filename='assets_public/img/favicon.png') }}" rel="icon">
+    <link href="{{ url_for('static', filename='assets_public/img/apple-touch-icon.png') }}" rel="apple-touch-icon">
+
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
+    <link href="{{ url_for('static', filename='assets_public/vendor/bootstrap/css/bootstrap.min.css') }}"
+        rel="stylesheet">
+    <link href="{{ url_for('static', filename='assets_public/vendor/bootstrap-icons/bootstrap-icons.css') }}"
+        rel="stylesheet">
+    <link href="{{ url_for('static', filename='assets_public/vendor/aos/aos.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='assets_public/vendor/glightbox/css/glightbox.min.css') }}"
+        rel="stylesheet">
+    <link href="{{ url_for('static', filename='assets_public/vendor/fontawesome-free/css/all.min.css') }}"
+        rel="stylesheet">
+    <link href="{{ url_for('static', filename='assets_public/vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
+
+    <link href="{{ url_for('static', filename='assets_public/css/main.css') }}" rel="stylesheet">
+    <!-- Tambah ini SEBELUM semua custom_js -->
+    <script>
+        const APP_PREFIX = ("{{ APP_PREFIX }}").replace(/\/+$/, '');
+        const ABSOLUTE_URL_REGEX = /^[a-zA-Z][a-zA-Z\d+\-.]*:/;
+
+        window.withAppPrefix = function (path) {
+            if (path == null) {
+                return path;
+            }
+            if (typeof path !== 'string') {
+                return path;
+            }
+            if (ABSOLUTE_URL_REGEX.test(path) || path.startsWith('//')) {
+                return path;
+            }
+
+            const prefix = APP_PREFIX || '';
+
+            if (!prefix) {
+                return path.startsWith('/') ? path : `/${path}`;
+            }
+
+            if (path === prefix || path.startsWith(`${prefix}/`)) {
+                return path;
+            }
+
+            if (!path.startsWith('/')) {
+                path = `/${path}`;
+            }
+
+            if (path === '/') {
+                return `${prefix}/`;
+            }
+
+            return `${prefix}${path}`;
+        };
+
+        if (window.jQuery) {
+            (function ($) {
+                const originalAjax = $.ajax;
+                $.ajax = function (options) {
+                    if (options && typeof options.url === 'string') {
+                        options.url = window.withAppPrefix(options.url);
+                    }
+                    return originalAjax.call($, options);
+                };
+            })(window.jQuery);
+        }
+
+        const _originalFetch = window.fetch;
+        window.fetch = function (input, init) {
+            if (typeof input === 'string') {
+                input = window.withAppPrefix(input);
+            }
+            return _originalFetch(input, init);
+        };
+    </script>
+
+
+    <script src="{{ url_for('static', filename='custom_js/jquery.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{{ url_for('static', filename='custom_js/login.js') }}"></script>
+    <script src="{{ url_for('static', filename='custom_js/register.js') }}"></script>
+</head>
+
+<body class="index-page" data-app-prefix="{{ APP_PREFIX }}">
+
+    <header id="header" class="header d-flex align-items-center fixed-top"
+        style="background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px);">
+        <div class="container position-relative d-flex align-items-center gap-3">
+            {% set logo_image_src = build_media_url(site_settings.logo_image_url) %}
+            {% set use_logo_image = site_settings.logo_mode == 'image' and logo_image_src %}
+
+            <a href="{{ url_for('index.index_') }}"
+                class="logo d-flex align-items-center me-auto me-xl-0 text-decoration-none">
+                {% if use_logo_image %}
+                <img src="{{ logo_image_src }}" alt="{{ site_settings.logo_image_alt or 'Logo ANEMIA-Care' }}"
+                    style="max-height: 48px;" loading="lazy">
+                {% else %}
+                <h1 class="sitename mb-0" style="color: #6f42c1;">
+                    {{ site_settings.logo_text_primary }}<span style="color: #f16ab9;">{{ site_settings.logo_text_secondary }}</span>
+                </h1>
+                {% endif %}
+            </a>
+
+            <nav id="navmenu" class="navmenu ms-xl-auto">
+                <div class="navmenu-mobile-header d-xl-none">
+                    <span class="navmenu-mobile-title">Menu</span>
+                    <button type="button" class="navmenu-close" aria-label="Tutup navigasi">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+                <ul>
+                    <li><a href="#" data-target="hero" class="nav-link active">Beranda</a></li>
+                    <li><a href="#" data-target="tentang" class="nav-link">Tentang</a></li>
+                    <li><a href="#" data-target="artikel" class="nav-link">Artikel</a></li>
+                    <li><a href="#" data-target="kontak" class="nav-link">Kontak</a></li>
+                    {% if session.get('user_id') %}
+                    <li>
+                        <a href="{{ url_for('dashboard.dashboard_') }}" class="btn btn-primary px-3 py-2 rounded-pill text-white">
+                            Dashboard
+                        </a>
+                    </li>
+                    {% else %}
+                    <li>
+                        <a href="#" class="btn btn-primary px-3 py-2 rounded-pill text-white" data-bs-toggle="modal"
+                            data-bs-target="#modalLoginPerawat">
+                            Login Bidan
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+
+            <button type="button" class="mobile-nav-toggle d-xl-none ms-3" aria-controls="navmenu"
+                aria-expanded="false">
+                <i class="bi bi-list"></i>
+                <span class="visually-hidden">Toggle navigasi</span>
+            </button>
+        </div>
+        <div class="navmenu-backdrop d-xl-none"></div>
+    </header>
+
+    <div class="modal fade" id="modalLoginPerawat" tabindex="-1" aria-labelledby="modalLoginPerawatLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-primary text-white rounded-top-4">
+                    <h5 class="modal-title fw-semibold" id="modalLoginPerawatLabel">
+                        <i class="bi bi-person-circle me-2"></i>Login Bidan
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body px-4 py-4">
+                    <p class="text-muted small mb-4 text-center">
+                        Masuk untuk mengakses sistem pemantauan anemia ibu hamil.
+                    </p>
+                    <form id="formLoginPerawat">
+                        <div class="mb-3">
+                            <label for="emailPerawat" class="form-label fw-semibold">Email</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
+                                <input type="email" class="form-control" id="emailPerawat" name="email"
+                                    placeholder="nama@email.com" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="passwordPerawat" class="form-label fw-semibold">Kata Sandi</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+                                <input type="password" class="form-control" id="passwordPerawat" name="password"
+                                    placeholder="••••••" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2 rounded-pill fw-semibold">
+                            <i class="bi bi-box-arrow-in-right me-1"></i> Masuk
+                        </button>
+                    </form>
+                </div>
+                <div class="modal-footer justify-content-center bg-light rounded-bottom-4">
+                    <small class="text-muted">Belum punya akun? <a href="#" class="text-primary fw-semibold">Hubungi
+                            Admin</a></small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalRegisterPerawat" tabindex="-1" aria-labelledby="modalRegisterPerawatLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-success text-white rounded-top-4">
+                    <h5 class="modal-title fw-semibold" id="modalRegisterPerawatLabel"><i
+                            class="bi bi-person-plus-fill me-2"></i>Registrasi Bidan</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body px-4 py-4">
+                    <form id="formRegisterPerawat">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nama Lengkap</label>
+                            <input type="text" class="form-control" id="namaPerawat" placeholder="Nama lengkap anda"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Email</label>
+                            <input type="email" class="form-control" id="emailDaftar" placeholder="nama@email.com"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Kata Sandi</label>
+                            <input type="password" class="form-control" id="passwordDaftar" placeholder="••••••"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Konfirmasi Kata Sandi</label>
+                            <input type="password" class="form-control" id="konfirmasiPassword" placeholder="••••••"
+                                required>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100 py-2 rounded-pill fw-semibold">
+                            <i class="bi bi-person-check me-1"></i> Daftar
+                        </button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <small>Sudah punya akun? <a href="#" data-bs-dismiss="modal" data-bs-toggle="modal"
+                                data-bs-target="#modalLoginPerawat" class="text-success fw-semibold">Masuk di
+                                sini</a></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const links = document.querySelectorAll('a[data-target]');
+            const isHome = window.location.pathname === '/anemia-care/' || window.location.pathname === '/index.html';
+
+            links.forEach(link => {
+                link.addEventListener('click', e => {
+                    e.preventDefault(); // cegah reload total
+                    const targetId = link.getAttribute('data-target');
+
+                    if (isHome) {
+                        const section = document.getElementById(targetId);
+                        if (section) {
+                            section.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    } else {
+                        // kalo bukan di home, redirect manual ke /#target
+                        window.location.href = `/#${targetId}`;
+                    }
+                });
+            });
+        });
+    </script>

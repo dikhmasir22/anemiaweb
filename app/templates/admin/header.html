@@ -1,0 +1,482 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-bs-theme="light" data-app-prefix="{{ APP_PREFIX }}">
+
+<head>
+    <!-- Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ANEMIA-Care - Dashboard Admin">
+    <meta name="keywords" content="anemia-care, anemia, dashboard, admin">
+    <meta name="author" content="ANEMIA-Care">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="ANEMIA-Care - Dashboard Admin">
+    <meta property="og:description" content="Anemia Electronic Monitoring and Information Application - Care System">
+    <meta property="og:type" content="website">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='assets_admin/favicon-CvUZKS4z.svg') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='assets_admin/favicon-B_cwPWBd.png') }}">
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Title -->
+    <title>Dashboard ANEMIA-Care</title>
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#6f42c1">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="{{ url_for('static', filename='assets_admin/manifest-DTaoG9pG.json') }}">
+    <script>
+        window.APP_PREFIX = {{ APP_PREFIX | tojson }};
+        window.withAppPrefix = function (path) {
+            const prefix = (window.APP_PREFIX || '').replace(/\/+$/, '');
+            if (!path) {
+                return prefix ? `${prefix}/` : '/';
+            }
+            if (typeof path !== 'string') {
+                return prefix || '';
+            }
+            if (/^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(path) || path.startsWith('//')) {
+                return path;
+            }
+            if (prefix && (path === prefix || path.startsWith(prefix + '/'))) {
+                return path;
+            }
+            if (!path.startsWith('/')) {
+                path = '/' + path;
+            }
+            if (prefix) {
+                if (path === '/') {
+                    return `${prefix}/`;
+                }
+                if (path.startsWith(prefix + '/')) {
+                    return path;
+                }
+                return `${prefix}${path}`;
+            }
+            return path;
+        };
+    </script>
+    <script type="module" crossorigin src="{{ url_for('static', filename='assets_admin/main-f0Mg-34g.js') }}"></script>
+    <script src="{{ url_for('static', filename='custom_js/jquery.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{{ url_for('static', filename='custom_js/pesan_badge.js') }}"></script>
+
+    <link rel="stylesheet" crossorigin href="{{ url_for('static', filename='assets_admin/main-DLfE7m78.css') }}">
+
+    <style>
+        .icon-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .brand-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #6f42c1, #8c4ddc);
+            color: #fff;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .navbar-user-initial {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(111, 66, 193, 0.12);
+            color: #6f42c1;
+            font-weight: 600;
+        }
+
+        .navbar-user-meta {
+            line-height: 1.2;
+        }
+
+        .message-button {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #6f42c1;
+            border-color: rgba(111, 66, 193, 0.2);
+            background-color: rgba(111, 66, 193, 0.05);
+        }
+
+        .message-button:hover,
+        .message-button:focus {
+            color: #4d2c8c;
+            border-color: rgba(111, 66, 193, 0.35);
+            background-color: rgba(111, 66, 193, 0.12);
+        }
+
+        .message-button .message-badge {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            min-width: 1.25rem;
+            height: 1.25rem;
+            border-radius: 50rem;
+            font-size: 0.7rem;
+            padding: 0 0.35rem;
+        }
+
+        .admin-layout {
+            background: #eef2ff;
+        }
+
+        .admin-main {
+            background: #eef2ff;
+        }
+
+        .form-control,
+        .form-select,
+        textarea.form-control {
+            border: 1px solid #c5b7f6;
+            background-color: #ffffff;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-control:focus,
+        .form-select:focus,
+        textarea.form-control:focus {
+            border-color: #6f42c1;
+            box-shadow: 0 0 0 0.15rem rgba(111, 66, 193, 0.18);
+        }
+
+        @media (max-width: 768px) {
+            .admin-header .dropdown > .btn {
+                padding: 0.5rem 0.75rem;
+                gap: 0.5rem;
+                border-radius: 999px;
+            }
+
+            .admin-header .dropdown > .btn .navbar-user-meta {
+                display: none;
+            }
+
+            .admin-header .dropdown > .btn .navbar-user-initial {
+                width: 36px;
+                height: 36px;
+                font-size: 1rem;
+            }
+
+            .admin-header .dropdown-menu {
+                min-width: 220px;
+                border-radius: 16px;
+                margin-top: 0.5rem;
+            }
+
+            .admin-main .badge.rounded-pill {
+                font-size: 0.75rem;
+                padding: 0.35rem 0.75rem;
+            }
+
+            .admin-main .container-fluid {
+                padding-top: 1.5rem;
+            }
+        }
+
+        .sidebar-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 1090;
+        }
+
+        .admin-wrapper.sidebar-open .sidebar-backdrop {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @media (max-width: 991.98px) {
+            body.sidebar-locked {
+                overflow: hidden;
+            }
+
+            #admin-sidebar {
+                position: fixed !important;
+                inset: 0 auto 0 0;
+                width: min(280px, 82vw);
+                max-width: 100%;
+                background: #ffffff;
+                box-shadow: 18px 0 44px rgba(15, 23, 42, 0.16);
+                transform: translateX(-100%) !important;
+                transition: transform 0.3s ease !important;
+                z-index: 1100;
+            }
+
+            .admin-wrapper.sidebar-open #admin-sidebar {
+                transform: translateX(0) !important;
+            }
+
+            #admin-sidebar .sidebar-content {
+                height: 100%;
+                overflow-y: auto;
+                padding-bottom: 2rem;
+            }
+
+            .admin-header .btn.btn-light[data-sidebar-toggle] {
+                border-radius: 10px;
+                box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .display-6 {
+                font-size: 2rem;
+            }
+
+            .admin-header .navbar .container-fluid {
+                flex-wrap: nowrap;
+                gap: 0.75rem;
+            }
+
+            .admin-header .dropdown > .btn {
+                padding: 0.4rem 0.6rem;
+                gap: 0.35rem;
+                min-width: auto;
+            }
+
+            .admin-header .navbar-brand {
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+
+            .admin-header .navbar-brand span.fw-bold {
+                font-size: 1rem;
+            }
+
+            .admin-header .navbar-brand small {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+
+<body data-page="dashboard" class="admin-layout" data-app-prefix="{{ APP_PREFIX }}">
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Wrapper -->
+    <div class="admin-wrapper" id="admin-wrapper">
+
+        <!-- Header -->
+        <header class="admin-header">
+            <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+                <div class="container-fluid">
+                    <div class="d-flex align-items-center gap-2">
+                        <button class="btn btn-light d-lg-none" type="button" data-sidebar-toggle aria-label="Toggle sidebar">
+                            <i class="bi bi-list"></i>
+                        </button>
+                        <a class="navbar-brand d-flex align-items-center" href="{{ url_for('dashboard.dashboard_') }}">
+                            <span class="brand-avatar me-2">SI</span>
+                            <div class="d-flex flex-column">
+                                <span class="fw-bold text-primary">ANEMIA-Care</span>
+                                <small class="text-muted">Sistem Pantauan Anemia</small>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="search-container flex-grow-1 mx-4 d-none d-lg-block" x-data="searchComponent">
+                        <div class="position-relative">
+                            <input type="search" class="form-control" placeholder="Cari menu atau data..." x-model="query" @input="search()" data-search-input aria-label="Search">
+                            <i class="bi bi-search position-absolute top-50 end-0 translate-middle-y me-3"></i>
+                            <div x-show="results.length > 0" x-transition:enter="transition ease-out duration-100" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" class="position-absolute top-100 start-0 w-100 bg-white border rounded-3 shadow-lg mt-2 z-3">
+                                <template x-for="result in results" :key="result.title">
+                                    <a :href="result.url" class="dropdown-item py-2 px-3 d-flex align-items-center">
+                                        <i class="bi bi-search me-2 text-primary"></i>
+                                        <span x-text="result.title"></span>
+                                    </a>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% set user_name = session.get('nama') or 'Pengguna' %}
+                    {% set user_level = (session.get('level') or 'pengguna').replace('_', ' ') %}
+                    {% set user_initial = user_name[:1] %}
+                    <div class="d-flex align-items-center gap-3">
+                        {% if session.get('level') == 'superadmin' %}
+                        <a href="{{ url_for('pesan_admin.halaman_pesan') }}"
+                           class="btn btn-outline-light border message-button"
+                           id="messageButton"
+                           aria-label="Pesan masuk"
+                           title="Pesan Masuk">
+                            <i class="bi bi-envelope" id="messageIcon"></i>
+                            <span class="badge bg-danger text-white message-badge d-none" id="messageBadge" aria-hidden="true">0</span>
+                        </a>
+                        {% endif %}
+                        <div class="dropdown">
+                            <button class="btn btn-outline-light border d-flex align-items-center gap-3" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <span class="navbar-user-initial">{{ user_initial }}</span>
+                                <div class="navbar-user-meta text-start">
+                                    <div class="fw-semibold text-dark">{{ user_name }}</div>
+                                    <small class="text-muted text-uppercase">{{ user_level }}</small>
+                                </div>
+                                <i class="bi bi-chevron-down text-muted"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm">
+                                <li class="px-3 py-2">
+                                    <p class="mb-0 fw-semibold">{{ user_name }}</p>
+                                    <small class="text-muted text-uppercase">{{ user_level }}</small>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{{ url_for('profile.halaman_profil') }}"><i class="bi bi-person me-2"></i>Profil Saya</a></li>
+                                {% if session.get('level') == 'superadmin' %}
+                                <li><a class="dropdown-item" href="{{ url_for('artikel_editor.halaman_artikel') }}"><i class="bi bi-journal-text me-2"></i>Kelola Artikel</a></li>
+                                <li><a class="dropdown-item" href="{{ url_for('landing_admin.halaman_landing') }}"><i class="bi bi-globe me-2"></i>Konten Landing Page</a></li>
+                                <li><a class="dropdown-item" href="{{ url_for('branding_admin.halaman_branding') }}"><i class="bi bi-brush me-2"></i>Branding & Footer</a></li>
+                                {% endif %}
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="{{ url_for('auth.logout') }}"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="sidebar-content">
+                <nav class="sidebar-nav">
+                    <ul class="nav flex-column">
+
+                        <!-- DASHBOARD -->
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path.startswith(with_app_prefix('/dashboard')) %}active{% endif %}" href="{{ url_for('dashboard.dashboard_') }}">
+                                <i class="bi bi-speedometer2"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+
+                         <li class="nav-item">
+                            <a class="nav-link" target="_blank" href="/anemia-care">
+                                <i class="bi bi-box-arrow-up-right"></i>
+                                <span>Lihat Website</span>
+                            </a>
+                        </li>
+
+                        <!-- MENU PERAWAT -->
+                        {% if session.get('level') == 'perawat' %}
+                        <li class="nav-item mt-3">
+                            <small class="text-muted px-3 text-uppercase fw-bold">Perawat</small>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path.startswith(with_app_prefix('/pengkajian')) %}active{% endif %}" href="{{ url_for('pasien.halaman_pasien') }}">
+                                <i class="bi bi-clipboard2-pulse"></i>
+                                <span>Pengkajian Pasien</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path.startswith(with_app_prefix('/laporan')) %}active{% endif %}" href="{{ url_for('laporan.halaman_laporan') }}">
+                                <i class="bi bi-file-earmark-medical"></i>
+                                <span>Laporan Pemeriksaan</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path.startswith(with_app_prefix('/profil')) %}active{% endif %}" href="{{ url_for('profile.halaman_profil') }}">
+                                <i class="bi bi-person-circle"></i>
+                                <span>Profil & Instansi</span>
+                            </a>
+                        </li>
+                        {% endif %}
+
+                        <!-- MENU SUPERADMIN -->
+                        {% if session.get('level') == 'superadmin' %}
+                        <li class="nav-item mt-3">
+                            <small class="text-muted px-3 text-uppercase fw-bold">Superadmin</small>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path.startswith(with_app_prefix('/akun_perawat')) %}active{% endif %}" href="{{ url_for('manajemen.akun_perawat') }}">
+                                <i class="bi bi-people"></i>
+                                <span>Manajemen Perawat</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path.startswith(with_app_prefix('/admin/artikel')) %}active{% endif %}" href="{{ url_for('artikel_editor.halaman_artikel') }}">
+                                <i class="bi bi-journal-text"></i>
+                                <span>Artikel Edukasi</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path.startswith(with_app_prefix('/konten_landing')) %}active{% endif %}" href="{{ url_for('landing_admin.halaman_landing') }}">
+                                <i class="bi bi-globe"></i>
+                                <span>Konten Landing Page</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path.startswith(with_app_prefix('/pesan_masuk')) %}active{% endif %}" href="{{ url_for('pesan_admin.halaman_pesan') }}">
+                                <i class="bi bi-envelope-open"></i>
+                                <span>Pesan Kontak</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path.startswith(with_app_prefix('/branding')) %}active{% endif %}" href="{{ url_for('branding_admin.halaman_branding') }}">
+                                <i class="bi bi-brush"></i>
+                                <span>Branding & Footer</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path.startswith(with_app_prefix('/rekap')) %}active{% endif %}" href="{{ with_app_prefix('/rekap') }}">
+                                <i class="bi bi-bar-chart-line"></i>
+                                <span>Rekap Keseluruhan</span>
+                            </a>
+                        </li>
+                        {% endif %}
+
+                        <!-- PENGATURAN -->
+                        <li class="nav-item mt-3">
+                            <small class="text-muted px-3 text-uppercase fw-bold">Pengaturan</small>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('auth.logout') }}">
+                                <i class="bi bi-box-arrow-right"></i>
+                                <span>Logout</span>
+                            </a>
+                        </li>
+
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <div class="sidebar-backdrop" data-sidebar-backdrop></div>

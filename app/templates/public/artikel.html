@@ -1,0 +1,42 @@
+{% include 'public/header.html' %}
+
+<main class="main" style="background: #faf8ff;">
+    <section class="py-5" style="margin-top: 88px;">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="badge rounded-pill text-bg-light text-secondary px-3 py-2">Artikel Edukasi</span>
+                <h1 class="fw-bold mt-3" style="color: #5a3ba0;">Wawasan Anemia Ibu Hamil</h1>
+                <p class="text-secondary mx-auto" style="max-width: 620px;">Pelajari beragam artikel singkat mengenai pencegahan, penanganan, dan pola hidup sehat untuk cegah anemia pada ibu hamil.</p>
+            </div>
+
+            {% if articles %}
+            <div class="row g-4" data-aos="fade-up" data-aos-delay="100">
+                {% for artikel in articles %}
+                <div class="col-12 col-md-6 col-xl-4">
+                    <div class="card border-0 shadow-sm h-100 rounded-4 overflow-hidden artikel-card">
+                        {% if artikel.gambar_url %}
+                        <div class="position-relative overflow-hidden">
+                            <img src="{{ artikel.gambar_url }}" alt="{{ artikel.judul }}" class="img-fluid w-100" style="height: 220px; object-fit: cover;">
+                        </div>
+                        {% endif %}
+                        <div class="card-body p-4 d-flex flex-column">
+                            <small class="text-secondary d-block mb-2"><i class="bi bi-calendar-event me-1"></i>{{ artikel.tanggal }}</small>
+                            <h5 class="fw-semibold" style="color: #4d2c8c;">{{ artikel.judul }}</h5>
+                            <p class="text-muted flex-grow-1">{{ artikel.ringkasan }}</p>
+                            <a class="btn btn-primary btn-sm rounded-pill mt-3 align-self-start" href="{{ url_for('artikel_public.detail_artikel', slug=artikel.slug) }}">Baca Selengkapnya</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-5 bg-white rounded-4 shadow-sm" data-aos="fade-up">
+                <h5 class="fw-semibold text-primary">Belum ada artikel tersedia</h5>
+                <p class="text-secondary">Nantikan konten edukasi terbaru dari ANEMIA-Care.</p>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+</main>
+
+{% include 'public/footer.html' %}
